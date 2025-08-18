@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FAQs | Boteco ICT Club</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Open+Sans:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --navy-blue: #001f3f;
+        --teal: #3b82f6;
+        --white: #ffffff;
+        --light-gray: #f9f9f9;
+        --dark-gray: #2d3748;
+        --gray: #4a5568;
+        --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        --shadow-hover: 0 8px 30px rgba(0, 0, 0, 0.12);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Open Sans", sans-serif;
+        line-height: 1.6;
+        color: var(--gray);
+        background-color: var(--white);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      h1,
+      h2,
+      h3 {
+        font-family: "Poppins", sans-serif;
+        font-weight: 600;
+        color: var(--navy-blue);
+        line-height: 1.3;
+      }
+
+      h1 {
+        font-size: clamp(2rem, 5vw, 2.8rem);
+        font-weight: 700;
+      }
+
+      h2 {
+        font-size: clamp(1.8rem, 4vw, 2.2rem);
+        margin-bottom: 1.5rem;
+      }
+
+      h3 {
+        font-size: clamp(1.3rem, 3vw, 1.5rem);
+        margin-bottom: 1rem;
+      }
+
+      p {
+        margin-bottom: 1.5rem;
+        font-size: clamp(1rem, 2vw, 1.1rem);
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 clamp(1rem, 3vw, 2rem);
+      }
+
+      section {
+        padding: clamp(3rem, 6vw, 5rem) 0;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--teal);
+        color: var(--white);
+        padding: 0.8rem clamp(1.5rem, 3vw, 2rem);
+        border-radius: 50px;
+        font-weight: 600;
+        transition: all 0.3s;
+        border: none;
+        cursor: pointer;
+        text-decoration: none;
+      }
+
+      .btn:hover {
+        background-color: var(--navy-blue);
+        transform: translateY(-2px);
+      }
+
+      .text-center {
+        text-align: center;
+      }
+
+      /* Hero Section */
+      .faq-hero {
+        background: linear-gradient(rgba(0, 31, 63, 0.9), rgba(0, 31, 63, 0.9)),
+          url("https://images.unsplash.com/photo-1434030216411-0b793f4b4173?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80");
+        background-size: cover;
+        background-position: center;
+        color: var(--white);
+        padding: clamp(6rem, 10vw, 8rem) 0 clamp(4rem, 6vw, 6rem);
+        text-align: center;
+      }
+
+      .faq-hero h1 {
+        color: var(--white);
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      .faq-hero p {
+        font-size: clamp(1.1rem, 2vw, 1.3rem);
+        max-width: min(700px, 90%);
+        margin: 0 auto 2rem;
+        color: rgba(255, 255, 255, 0.9);
+      }
+
+      /* FAQ Section */
+      .faq-container {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .faq-category {
+        margin-bottom: 3rem;
+      }
+
+      .faq-category h2 {
+        position: relative;
+        padding-bottom: 1rem;
+        margin-bottom: 2rem;
+      }
+
+      .faq-category h2::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 80px;
+        height: 4px;
+        background-color: var(--teal);
+        border-radius: 2px;
+      }
+
+      .faq-item {
+        background: var(--white);
+        border-radius: 8px;
+        box-shadow: var(--shadow);
+        margin-bottom: 1rem;
+        overflow: hidden;
+      }
+
+      .faq-question {
+        padding: 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s;
+      }
+
+      .faq-question:hover {
+        background-color: var(--light-gray);
+      }
+
+      .faq-question i {
+        transition: transform 0.3s;
+      }
+
+      .faq-answer {
+        padding: 0 1.5rem;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease-out;
+      }
+
+      .faq-answer-content {
+        padding: 0 0 1.5rem;
+      }
+
+      .faq-item.active .faq-question {
+        background-color: var(--light-gray);
+      }
+
+      .faq-item.active .faq-question i {
+        transform: rotate(180deg);
+      }
+
+      .faq-item.active .faq-answer {
+        max-height: 500px;
+      }
+
+      /* Contact CTA */
+      .contact-cta {
+        background: var(--light-gray);
+        text-align: center;
+        padding: 3rem 0;
+        border-radius: 12px;
+      }
+
+      /* Responsive Adjustments */
+      @media (max-width: 768px) {
+        .faq-question {
+          padding: 1rem;
+        }
+
+        .faq-answer-content {
+          padding: 0 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- FAQ Hero Section -->
+    <section class="faq-hero">
+      <div class="container">
+        <h1>Frequently Asked Questions</h1>
+        <p>
+          Find answers to common questions about our ICT Club for teacher
+          trainees and educators
+        </p>
+      </div>
+    </section>
+
+    <!-- FAQ Content -->
+    <section class="container">
+      <div class="faq-container">
+        <!-- Membership Questions -->
+        <div class="faq-category">
+          <h2>Membership Questions</h2>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <span>Who can join the Teachers College ICT Club?</span>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              <div class="faq-answer-content">
+                <p>
+                  Our club is open to all current teacher trainees, education
+                  faculty members, and alumni teachers. We have different
+                  membership tiers tailored for each group.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <span>Is there a membership fee?</span>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              <div class="faq-answer-content">
+                <p>
+                  Membership is free for current teacher trainees and faculty
+                  members. We only charge a nominal fee of KSh 100 for new
+                  members to help sustain our programs.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <span>How do I join the ICT Club?</span>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              <div class="faq-answer-content">
+                <p>
+                  You can join by filling out our online membership form on the
+                  Join Us page. After submission, you'll receive a welcome email
+                  with details about upcoming activities and how to access our
+                  resources.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Activities & Programs -->
+        <div class="faq-category">
+          <h2>Activities & Programs</h2>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <span>What kind of activities does the club offer?</span>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              <div class="faq-answer-content">
+                <p>We offer a variety of activities including:</p>
+                <ul style="margin-left: 1.5rem; margin-bottom: 1rem">
+                  <li>Weekly workshops on educational technology tools</li>
+                  <li>Digital lesson planning sessions</li>
+                  <li>Classroom technology implementation seminars</li>
+                  <li>Peer mentoring programs</li>
+                  <li>Annual education technology conference</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <span>Do I need prior tech experience to participate?</span>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              <div class="faq-answer-content">
+                <p>
+                  Not at all! Our programs are designed for all skill levels,
+                  from complete beginners to tech-savvy educators. We offer
+                  beginner, intermediate, and advanced tracks for most of our
+                  mentorship.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <span>How can the club help with my teaching practicum?</span>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              <div class="faq-answer-content">
+                <p>
+                  We provide special support for teaching practicums including:
+                </p>
+                <ul style="margin-left: 1.5rem; margin-bottom: 1rem">
+                  <li>Digital lesson plan templates</li>
+                  <li>Technology integration consultation</li>
+                  <li>Access to educational apps and tools</li>
+                  <li>Peer feedback sessions</li>
+                  <li>Mentorship from experienced teachers</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Resources & Support -->
+        <div class="faq-category">
+          <h2>Resources & Support</h2>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <span>What kind of resources are available to members?</span>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              <div class="faq-answer-content">
+                <p>Members have access to:</p>
+                <ul style="margin-left: 1.5rem; margin-bottom: 1rem">
+                  <li>
+                    Our digital resource library with lesson plans and teaching
+                    materials
+                  </li>
+                  <li>Tutorial videos on educational technology tools</li>
+                  <li>Discounts on educational software and apps</li>
+                  <li>Tech services and support system</li>
+                  <li>Research papers on technology in education</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <span
+                >Can I get help with specific classroom technology
+                challenges?</span
+              >
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              <div class="faq-answer-content">
+                <p>
+                  Yes! We offer personalized support through our Tech Help Desk.
+                  You can schedule a consultation with our technology
+                  specialists who can help you with:
+                </p>
+                <ul style="margin-left: 1.5rem; margin-bottom: 1rem">
+                  <li>Choosing the right tools for your subject area</li>
+                  <li>Troubleshooting technical issues</li>
+                  <li>Adapting technology for special needs students</li>
+                  <li>Implementing technology in low-resource settings</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <span>Are there opportunities for leadership in the club?</span>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              <div class="faq-answer-content">
+                <p>
+                  Absolutely! We encourage members to take on leadership roles
+                  such as:
+                </p>
+                <ul style="margin-left: 1.5rem; margin-bottom: 1rem">
+                  <li>Training facilitators</li>
+                  <li>Mentors for new members</li>
+                  <li>Committee members (events, communications, etc.)</li>
+                  <li>Research project leaders</li>
+                </ul>
+                <p>
+                  These roles provide valuable experience that enhances your
+                  teaching portfolio.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact CTA -->
+    <section class="container">
+      <div class="contact-cta">
+        <h2>Still have questions?</h2>
+        <p>Contact our club coordinator for more information</p>
+        <div
+          style="
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+          "
+        >
+          <a href="mailto:omondiderick31@gmail.com" class="btn">
+            <i class="fas fa-envelope"></i> Email Us
+          </a>
+          <a
+            href="tel:+254731931788"
+            class="btn"
+            style="
+              background: var(--white);
+              color: var(--teal);
+              border: 2px solid var(--teal);
+            "
+          >
+            <i class="fas fa-phone"></i> Call Us
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- JavaScript for FAQ functionality -->
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const faqItems = document.querySelectorAll(".faq-item");
+
+        faqItems.forEach((item) => {
+          const question = item.querySelector(".faq-question");
+
+          question.addEventListener("click", () => {
+            // Close all other items
+            faqItems.forEach((otherItem) => {
+              if (
+                otherItem !== item &&
+                otherItem.classList.contains("active")
+              ) {
+                otherItem.classList.remove("active");
+              }
+            });
+
+            // Toggle current item
+            item.classList.toggle("active");
+          });
+        });
+
+        // Animate FAQ items on scroll
+        const animateOnScroll = () => {
+          const options = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px",
+          };
+
+          const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.style.opacity = "1";
+                entry.target.style.transform = "translateY(0)";
+              }
+            });
+          }, options);
+
+          document.querySelectorAll(".faq-item").forEach((item) => {
+            item.style.opacity = "0";
+            item.style.transform = "translateY(20px)";
+            item.style.transition = "all 0.4s ease";
+            observer.observe(item);
+          });
+        };
+
+        animateOnScroll();
+      });
+
+      document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+      });
+    </script>
+  </body>
+</html>

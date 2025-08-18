@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Partners | Boteco ICT Club</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Open+Sans:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --navy-blue: #001f3f;
+        --teal: #3b82f6;
+        --white: #ffffff;
+        --light-gray: #f9f9f9;
+        --dark-gray: #2d3748;
+        --gray: #4a5568;
+        --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        --shadow-hover: 0 8px 30px rgba(0, 0, 0, 0.12);
+      }
+
+      /* Base Styles */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Open Sans", sans-serif;
+        line-height: 1.6;
+        color: var(--gray);
+        background-color: var(--white);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: "Poppins", sans-serif;
+        font-weight: 600;
+        color: var(--navy-blue);
+        line-height: 1.3;
+      }
+
+      h1 {
+        font-size: clamp(2rem, 5vw, 2.8rem);
+        font-weight: 700;
+        letter-spacing: -0.5px;
+      }
+
+      h2 {
+        font-size: clamp(1.8rem, 4vw, 2.2rem);
+        margin-bottom: 1.5rem;
+      }
+
+      h3 {
+        font-size: clamp(1.3rem, 3vw, 1.5rem);
+        margin-bottom: 1rem;
+      }
+
+      p {
+        margin-bottom: 1.5rem;
+        font-size: clamp(1rem, 2vw, 1.1rem);
+      }
+
+      a {
+        text-decoration: none;
+        color: var(--teal);
+        transition: all 0.3s ease;
+      }
+
+      /* Layout Components */
+      .container {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 clamp(1rem, 3vw, 2rem);
+      }
+
+      section {
+        padding: clamp(3rem, 6vw, 5rem) 0;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--teal);
+        color: var(--white);
+        padding: 0.8rem clamp(1.5rem, 3vw, 2rem);
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 1rem;
+        font-family: "Poppins", sans-serif;
+        transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        box-shadow: var(--shadow);
+        border: none;
+        cursor: pointer;
+      }
+
+      .btn:hover {
+        background-color: var(--navy-blue);
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-hover);
+      }
+
+      /* Back Button */
+      .back-btn {
+        position: absolute;
+        top: 1.5rem;
+        left: clamp(1rem, 3vw, 2rem);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--white);
+        font-weight: 600;
+        z-index: 10;
+        background: rgba(255, 255, 255, 0.2);
+        padding: 0.5rem 1rem;
+        border-radius: 50px;
+        backdrop-filter: blur(5px);
+        transition: all 0.3s ease;
+      }
+
+      .back-btn:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: translateX(-3px);
+      }
+
+      /* Partners Hero Section */
+      .partners-hero {
+        position: relative;
+        background: linear-gradient(
+            135deg,
+            rgba(0, 31, 63, 0.9) 0%,
+            rgba(7, 112, 233, 0.8) 100%
+          ),
+          url("https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80");
+        background-size: cover;
+        background-position: center;
+        color: var(--white);
+        padding: clamp(6rem, 10vw, 8rem) 0 clamp(4rem, 6vw, 6rem);
+        text-align: center;
+      }
+
+      .partners-hero h1 {
+        color: var(--white);
+        margin-bottom: 1.5rem;
+        font-weight: 700;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      .partners-hero p {
+        font-size: clamp(1.1rem, 2vw, 1.3rem);
+        max-width: min(700px, 90%);
+        margin: 0 auto 2rem;
+        color: rgba(255, 255, 255, 0.9);
+        font-weight: 400;
+      }
+
+      /* Partners Grid Section */
+      .partners-container {
+        background-color: var(--light-gray);
+      }
+
+      .section-header {
+        text-align: center;
+        margin-bottom: clamp(2rem, 4vw, 4rem);
+        position: relative;
+      }
+
+      .section-header h2 {
+        display: inline-block;
+        position: relative;
+        padding-bottom: 1rem;
+      }
+
+      .section-header h2::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 4px;
+        background-color: var(--teal);
+        border-radius: 2px;
+      }
+
+      .partners-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+        gap: clamp(1.5rem, 3vw, 2rem);
+      }
+
+      .partner-card {
+        background: var(--white);
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        display: flex;
+        flex-direction: column;
+      }
+
+      .partner-card:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--shadow-hover);
+      }
+
+      .partner-logo-container {
+        height: clamp(160px, 20vw, 200px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: clamp(1rem, 2vw, 2rem);
+        background: var(--white);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      }
+
+      .partner-logo {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        filter: grayscale(0);
+        transition: filter 0.3s ease;
+      }
+
+      .partner-info {
+        padding: clamp(1.5rem, 2vw, 2rem);
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .partner-info h3 {
+        color: var(--navy-blue);
+        margin-bottom: 1rem;
+        font-size: clamp(1.2rem, 2vw, 1.4rem);
+      }
+
+      .partner-description {
+        margin-bottom: 1.5rem;
+        color: var(--gray);
+        font-size: clamp(0.95rem, 1.5vw, 1rem);
+        line-height: 1.7;
+      }
+
+      .partner-link {
+        display: inline-flex;
+        align-items: center;
+        margin-top: auto;
+        color: var(--teal);
+        font-weight: 600;
+        font-size: clamp(0.9rem, 1.5vw, 0.95rem);
+        transition: all 0.3s ease;
+      }
+
+      .partner-link:hover {
+        color: var(--navy-blue);
+      }
+
+      .partner-link i {
+        margin-left: 0.5rem;
+        transition: transform 0.3s ease;
+      }
+
+      .partner-link:hover i {
+        transform: translateX(3px);
+      }
+
+      /* Become Partner Section */
+      .become-partner {
+        background: linear-gradient(
+          135deg,
+          var(--light-gray) 0%,
+          var(--white) 100%
+        );
+        text-align: center;
+      }
+
+      .benefits-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+        gap: clamp(1.5rem, 3vw, 2rem);
+        margin: clamp(2rem, 3vw, 3rem) 0;
+      }
+
+      .benefit-card {
+        background: var(--white);
+        padding: clamp(1.5rem, 2vw, 2.5rem) clamp(1rem, 2vw, 2rem);
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+        transition: all 0.3s ease;
+      }
+
+      .benefit-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-hover);
+      }
+
+      .benefit-icon {
+        font-size: clamp(2rem, 3vw, 2.5rem);
+        color: var(--teal);
+        margin-bottom: clamp(1rem, 1.5vw, 1.5rem);
+      }
+
+      .benefit-card h3 {
+        margin-bottom: 1rem;
+        font-size: clamp(1.2rem, 2vw, 1.3rem);
+      }
+
+      .benefit-card p {
+        font-size: clamp(0.95rem, 1.5vw, 1rem);
+        color: var(--gray);
+      }
+
+      /* Responsive Adjustments */
+      @media (max-width: 768px) {
+        .back-btn {
+          top: 1rem;
+          padding: 0.4rem 0.8rem;
+          font-size: 0.9rem;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .partners-hero {
+          padding-top: 5rem;
+        }
+
+        .back-btn {
+          top: 0.8rem;
+          left: 0.8rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Partners Hero Section with Back Button -->
+    <section class="partners-hero">
+      <a href="index.html" class="back-btn">
+        <i class="fas fa-arrow-left"></i> Back to Home
+      </a>
+      <div class="container">
+        <h1>Educational Collaborations</h1>
+        <p>
+          We partner with leading educational organizations to enhance ICT
+          skills for future teachers and create professional development
+          opportunities
+        </p>
+      </div>
+    </section>
+
+    <!-- Strategic Partners Section -->
+    <section class="partners-container">
+      <div class="container">
+        <div class="section-header">
+          <h2>Our Educational Partners</h2>
+        </div>
+        <div class="partners-grid">
+          <!-- Kenya Institute of Curriculum Development -->
+          <div class="partner-card">
+            <div class="partner-logo-container">
+              <img src="images/kicd.png" alt="KICD Logo" class="partner-logo" />
+            </div>
+            <div class="partner-info">
+              <h3>Kenya Institute of Curriculum Development</h3>
+              <div class="partner-description">
+                <p>
+                  Our partnership with KICD focuses on integrating technology in
+                  teaching methodologies. Members gain access to curriculum
+                  development workshops and digital learning resources for
+                  classroom implementation.
+                </p>
+              </div>
+              <a href="https://kicd.ac.ke" target="_blank" class="partner-link">
+                Explore partnership <i class="fas fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Teachers Service Commission -->
+          <div class="partner-card">
+            <div class="partner-logo-container">
+              <img src="images/TSC.png" alt="TSC Logo" class="partner-logo" />
+            </div>
+            <div class="partner-info">
+              <h3>Teachers Service Commission</h3>
+              <div class="partner-description">
+                <p>
+                  This collaboration provides professional development workshops
+                  on digital teaching tools and connects our members with
+                  mentorship opportunities from experienced ICT-integration
+                  specialists in schools.
+                </p>
+              </div>
+              <a
+                href="https://www.tsc.go.ke"
+                target="_blank"
+                class="partner-link"
+              >
+                Visit website <i class="fas fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Microsoft Education -->
+          <div class="partner-card">
+            <div class="partner-logo-container">
+              <img
+                src="images/microsoft.png"
+                alt="Microsoft Education Logo"
+                class="partner-logo"
+              />
+            </div>
+            <div class="partner-info">
+              <h3>Microsoft Education</h3>
+              <div class="partner-description">
+                <p>
+                  Through this partnership, our members receive training on
+                  Microsoft Education tools, certification opportunities, and
+                  access to resources for creating engaging digital learning
+                  experiences.
+                </p>
+              </div>
+              <a
+                href="https://www.microsoft.com/en-us/education"
+                target="_blank"
+                class="partner-link"
+              >
+                Learn more <i class="fas fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+
+          <!--Ajira Digital-->
+          <div class="partner-card">
+            <div class="partner-logo-container">
+              <img
+                src="images/Ajira Digital.png"
+                alt="Microsoft Education Logo"
+                class="partner-logo"
+              />
+            </div>
+            <div class="partner-info">
+              <h3>Ajira Digital</h3>
+              <div class="partner-description">
+                <p>
+                  Through the Ajira Digital program, our members gain access to
+                  training in digital skills, online work opportunities,
+                  mentorship, and resources that empower them to earn a
+                  sustainable income in the digital economy.
+                </p>
+              </div>
+              <a
+                href="https://ajiradigital.go.ke"
+                target="_blank"
+                class="partner-link"
+              >
+                Visit website <i class="fas fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+
+          <!--ministry of ict-->
+          <div class="partner-card">
+            <div class="partner-logo-container">
+              <img
+                src="images/ICT.png"
+                alt="Microsoft Education Logo"
+                class="partner-logo"
+              />
+            </div>
+            <div class="partner-info">
+              <h3>Ministry Of ICT</h3>
+              <div class="partner-description">
+                <p>
+                  The Ministry of ICT empowers citizens by providing digital
+                  skills training, promoting innovation, supporting access to
+                  online opportunities, and fostering a digitally enabled
+                  economy that drives national development.
+                </p>
+              </div>
+              <a href="https://ict.go.ke" target="_blank" class="partner-link">
+                Learn more <i class="fas fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+
+          <!--techArts-->
+          <div class="partner-card">
+            <div class="partner-logo-container">
+              <img
+                src="images/tas.png"
+                alt="Microsoft Education Logo"
+                class="partner-logo"
+              />
+            </div>
+            <div class="partner-info">
+              <h3>TAS Solutions</h3>
+              <div class="partner-description">
+                <p>
+                  Tech Arts Solutions is committed to empowering individuals
+                  with practical digital skills, creative design solutions, and
+                  innovative tech training that inspire growth, unlock
+                  opportunities, and simplify technology for everyday success.
+                </p>
+              </div>
+              <a
+                href="https://omondi-derick-portfolio.vercel.app"
+                target="_blank"
+                class="partner-link"
+              >
+                Learn more <i class="fas fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Become a Partner Section -->
+    <section class="become-partner">
+      <div class="container">
+        <div class="section-header">
+          <h2>Join Our Educational Network</h2>
+          <p>
+            Partner with us to shape the future of ICT in education and access
+            future-ready teaching professionals
+          </p>
+        </div>
+
+        <div class="benefits-grid">
+          <div class="benefit-card">
+            <div class="benefit-icon">
+              <i class="fas fa-chalkboard-teacher"></i>
+            </div>
+            <h3>Teacher Development</h3>
+            <p>
+              Help shape future educators with the digital skills needed for
+              21st century classrooms through our specialized training programs.
+            </p>
+          </div>
+          <div class="benefit-card">
+            <div class="benefit-icon">
+              <i class="fas fa-school"></i>
+            </div>
+            <h3>Classroom Innovation</h3>
+            <p>
+              Collaborate on developing innovative teaching methods and digital
+              tools that will transform learning experiences in schools.
+            </p>
+          </div>
+          <div class="benefit-card">
+            <div class="benefit-icon">
+              <i class="fas fa-network-wired"></i>
+            </div>
+            <h3>Professional Network</h3>
+            <p>
+              Connect with a network of future educators who will implement
+              technology solutions in schools across the country.
+            </p>
+          </div>
+        </div>
+
+        <a href="contact.html" class="btn">Discuss Partnership Opportunities</a>
+      </div>
+    </section>
+
+    <!-- JavaScript for enhanced interactivity -->
+    <script>
+      // Animate elements on scroll
+      document.addEventListener("DOMContentLoaded", function () {
+        const animateOnScroll = () => {
+          const cards = document.querySelectorAll(
+            ".partner-card, .benefit-card"
+          );
+          const options = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -100px 0px",
+          };
+
+          const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.style.opacity = "1";
+                entry.target.style.transform = "translateY(0)";
+              }
+            });
+          }, options);
+
+          cards.forEach((card) => {
+            card.style.opacity = "0";
+            card.style.transform = "translateY(20px)";
+            card.style.transition = "all 0.6s cubic-bezier(0.22, 1, 0.36, 1)";
+            observer.observe(card);
+          });
+        };
+
+        animateOnScroll();
+      });
+
+      document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+      });
+    </script>
+  </body>
+</html>

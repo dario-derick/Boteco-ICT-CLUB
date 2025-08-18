@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Educational Resources | Boteco ICT Club</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Open+Sans:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --navy-blue: #001f3f;
+        --teal: #2563eb;
+        --white: #ffffff;
+        --light-gray: #f9f9f9;
+        --dark-gray: #2d3748;
+        --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        --shadow-hover: 0 8px 30px rgba(0, 0, 0, 0.12);
+      }
+
+      /* Base Styles */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Open Sans", sans-serif;
+        line-height: 1.6;
+        color: var(--dark-gray);
+        background-color: var(--white);
+      }
+
+      h1,
+      h2,
+      h3 {
+        font-family: "Poppins", sans-serif;
+        font-weight: 600;
+        color: var(--navy-blue);
+      }
+
+      h1 {
+        font-size: clamp(2rem, 5vw, 2.8rem);
+      }
+
+      h2 {
+        font-size: clamp(1.8rem, 4vw, 2.2rem);
+        margin-bottom: 1.5rem;
+      }
+
+      h3 {
+        font-size: clamp(1.3rem, 3vw, 1.5rem);
+        margin-bottom: 1rem;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 10px clamp(1rem, 3vw, 2rem);
+      }
+
+      section {
+        padding: clamp(3rem, 6vw, 5rem) 0;
+      }
+
+      .btn {
+        display: inline-block;
+        background-color: var(--teal);
+        color: var(--white);
+        padding: 0.8rem 1.5rem;
+        border-radius: 5px;
+        font-weight: 600;
+        transition: all 0.3s;
+      }
+
+      .btn:hover {
+        background-color: var(--navy-blue);
+        transform: translateY(-3px);
+      }
+
+      /* Resources Hero */
+      .resources-hero {
+        background: linear-gradient(rgba(0, 31, 63, 0.9), rgba(0, 31, 63, 0.9)),
+          url("https://images.unsplash.com/photo-1588072432836-e10032774350?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80");
+        background-size: cover;
+        background-position: center;
+        color: var(--white);
+        padding: clamp(6rem, 10vw, 8rem) 0 clamp(4rem, 6vw, 6rem);
+        text-align: center;
+      }
+
+      /* Resource Categories */
+      .resource-categories {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+        margin-bottom: 2rem;
+      }
+
+      .category-btn {
+        padding: 0.6rem 1.5rem;
+        border-radius: 50px;
+        background: var(--light-gray);
+        color: var(--navy-blue);
+        font-weight: 600;
+        border: none;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+
+      .category-btn.active,
+      .category-btn:hover {
+        background: var(--teal);
+        color: var(--white);
+      }
+
+      /* Resources Grid */
+      .resources-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+      }
+
+      .resource-card {
+        background: var(--white);
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        transition: all 0.3s;
+      }
+
+      .resource-card:hover {
+        transform: translateY(-10px);
+        box-shadow: var(--shadow-hover);
+      }
+
+      .resource-image {
+        height: 180px;
+        overflow: hidden;
+      }
+
+      .resource-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s;
+      }
+
+      .resource-card:hover .resource-image img {
+        transform: scale(1.1);
+      }
+
+      .resource-content {
+        padding: 1.5rem;
+      }
+
+      .resource-type {
+        display: inline-block;
+        padding: 0.3rem 0.8rem;
+        background: var(--light-gray);
+        color: var(--teal);
+        border-radius: 50px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        margin-bottom: 0.8rem;
+      }
+
+      .resource-link {
+        display: inline-flex;
+        align-items: center;
+        color: var(--teal);
+        font-weight: 600;
+        margin-top: 1rem;
+      }
+
+      .resource-link i {
+        margin-left: 0.5rem;
+        transition: transform 0.3s;
+      }
+
+      .resource-link:hover i {
+        transform: translateX(3px);
+      }
+
+      /* Professional Development Section */
+      .pd-section {
+        background-color: var(--light-gray);
+      }
+
+      .pd-card {
+        background: var(--white);
+        padding: 1.5rem;
+        border-radius: 10px;
+        box-shadow: var(--shadow);
+        margin-bottom: 1.5rem;
+      }
+
+      .pd-date {
+        color: var(--teal);
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+      }
+
+      /* Responsive Adjustments */
+      @media (max-width: 768px) {
+        .resource-categories {
+          flex-direction: column;
+          align-items: stretch;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Resources Hero -->
+    <section class="resources-hero">
+      <div class="container">
+        <h1 style="color: rgb(139, 134, 134)">Teaching with Technology</h1>
+        <p>
+          Curated resources to enhance your digital teaching skills and
+          classroom technology integration
+        </p>
+      </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section class="container">
+      <div class="resource-categories">
+        <button class="category-btn active" data-category="all">
+          All Resources
+        </button>
+        <button class="category-btn" data-category="lesson-planning">
+          Lesson Planning
+        </button>
+        <button class="category-btn" data-category="classroom-tech">
+          Classroom Tech
+        </button>
+        <button class="category-btn" data-category="pd">
+          Professional Development
+        </button>
+        <button class="category-btn" data-category="teaching-resources">
+          Teaching Resources
+        </button>
+      </div>
+
+      <div class="resources-grid">
+        <!-- Resource 1 -->
+        <div class="resource-card" data-category="lesson-planning">
+          <div class="resource-image">
+            <img
+              src="https://images.unsplash.com/photo-1588072432836-e10032774350?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+              alt="Digital Lesson Planning"
+            />
+          </div>
+          <div class="resource-content">
+            <span class="resource-type">Lesson Planning</span>
+            <h3>Interactive Lesson Templates</h3>
+            <p>
+              Download our collection of editable digital lesson plan templates
+              with built-in interactive elements.
+            </p>
+            <a href="#" class="resource-link"
+              >Access Templates <i class="fas fa-arrow-right"></i
+            ></a>
+          </div>
+        </div>
+
+        <!-- Resource 2 -->
+        <div class="resource-card" data-category="classroom-tech">
+          <div class="resource-image">
+            <img
+              src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+              alt="Classroom Technology"
+            />
+          </div>
+          <div class="resource-content">
+            <span class="resource-type">Classroom Tech</span>
+            <h3>Smartboard User Guide</h3>
+            <p>
+              Comprehensive manual for using interactive whiteboards effectively
+              in your classroom.
+            </p>
+            <a href="#" class="resource-link"
+              >Download Guide <i class="fas fa-arrow-right"></i
+            ></a>
+          </div>
+        </div>
+
+        <!-- Resource 3 -->
+        <div class="resource-card" data-category="teaching-resources">
+          <div class="resource-image">
+            <img
+              src="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+              alt="Educational Apps"
+            />
+          </div>
+          <div class="resource-content">
+            <span class="resource-type">Teaching Resources</span>
+            <h3>Top Educational Apps</h3>
+            <p>
+              Curated list of the most effective apps for classroom management
+              and student engagement.
+            </p>
+            <a
+              href="https://edu.google.com/resources/get-started/apps/"
+              class="resource-link"
+              >View List <i class="fas fa-arrow-right"></i
+            ></a>
+          </div>
+        </div>
+
+        <!-- Resource 4 -->
+        <div class="resource-card" data-category="pd">
+          <div class="resource-image">
+            <img
+              src="https://images.unsplash.com/photo-1524179091875-bf99a9a6af57?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+              alt="Online Course"
+            />
+          </div>
+          <div class="resource-content">
+            <span class="resource-type">Professional Development</span>
+            <h3>Blended Learning Course</h3>
+            <p>
+              Free 4-week online course on combining traditional and digital
+              teaching methods.
+            </p>
+            <a href="#" class="resource-link"
+              >Enroll Now <i class="fas fa-arrow-right"></i
+            ></a>
+          </div>
+        </div>
+
+        <!-- Resource 5 -->
+        <div class="resource-card" data-category="lesson-planning">
+          <div class="resource-image">
+            <img
+              src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+              alt="Assessment Tools"
+            />
+          </div>
+          <div class="resource-content">
+            <span class="resource-type">Lesson Planning</span>
+            <h3>Digital Assessment Tools</h3>
+            <p>
+              Guide to creating and administering digital quizzes and formative
+              assessments.
+            </p>
+            <a href="#" class="resource-link"
+              >Learn More <i class="fas fa-arrow-right"></i
+            ></a>
+          </div>
+        </div>
+
+        <!-- Resource 6 -->
+        <div class="resource-card" data-category="teaching-resources">
+          <div class="resource-image">
+            <img
+              src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+              alt="Special Education"
+            />
+          </div>
+          <div class="resource-content">
+            <span class="resource-type">Teaching Resources</span>
+            <h3>Tech for Special Needs</h3>
+            <p>
+              Resources and tools for using technology to support diverse
+              learners.
+            </p>
+            <a href="#" class="resource-link"
+              >Explore Resources <i class="fas fa-arrow-right"></i
+            ></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Professional Development Section -->
+    <section class="pd-section">
+      <div class="container">
+        <h2>Upcoming Professional Development</h2>
+        <p>
+          Workshops and training sessions to enhance your digital teaching
+          skills
+        </p>
+
+        <div class="pd-card">
+          <div class="pd-date">June 15, 2023 | 4:00-6:00 PM</div>
+          <h3>Google Classroom Masterclass</h3>
+          <p>
+            Learn to set up your virtual classroom, create assignments, and use
+            grading tools effectively.
+          </p>
+          <a href="register.html" class="btn">Register Now</a>
+        </div>
+
+        <div class="pd-card">
+          <div class="pd-date">July 5-7, 2023 | 9:00 AM-12:00 PM</div>
+          <h3>Digital Storytelling Workshop</h3>
+          <p>
+            Three-day intensive on using multimedia tools to create engaging
+            learning narratives.
+          </p>
+          <a href="register.html" class="btn">Register Now</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Submit Resource Section -->
+    <section class="container" style="text-align: center; padding-bottom: 4rem">
+      <h2>Share Your Resources</h2>
+      <p>Have a great teaching resource to share with fellow educators?</p>
+      <a href="register.html" class="btn">Submit a Resource</a>
+    </section>
+
+    <script>
+      // Category filtering
+      document.querySelectorAll(".category-btn").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          document
+            .querySelectorAll(".category-btn")
+            .forEach((b) => b.classList.remove("active"));
+          this.classList.add("active");
+
+          const category = this.dataset.category;
+          document.querySelectorAll(".resource-card").forEach((card) => {
+            if (category === "all" || card.dataset.category === category) {
+              card.style.display = "block";
+            } else {
+              card.style.display = "none";
+            }
+          });
+        });
+      });
+
+      document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+      });
+    </script>
+  </body>
+</html>

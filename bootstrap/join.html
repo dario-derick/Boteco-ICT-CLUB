@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Join|Boteco ICT Club</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Open+Sans:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/join.css" />
+  </head>
+  <body>
+    <!-- Hero Section -->
+    <section class="join-hero">
+      <div class="container">
+        <h1>Join Our Future Teachers ICT Community</h1>
+        <p>
+          Develop the digital teaching skills you need for today's classrooms
+        </p>
+      </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="container">
+      <h2 class="text-center">Why Join Our ICT Club?</h2>
+      <p class="text-center">
+        Gain practical skills to enhance your teaching career with technology
+      </p>
+
+      <div class="benefits-grid">
+        <div class="benefit-card">
+          <div class="benefit-icon">
+            <i class="fas fa-chalkboard-teacher"></i>
+          </div>
+          <h3>Classroom Technology</h3>
+          <p>
+            Learn to effectively use digital tools like interactive whiteboards,
+            educational apps, and learning management systems in your teaching
+            practice.
+          </p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">
+            <i class="fas fa-laptop-code"></i>
+          </div>
+          <h3>Digital Lesson Design</h3>
+          <p>
+            Create engaging digital lesson plans and activities that meet
+            curriculum requirements while captivating your students.
+          </p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">
+            <i class="fas fa-users"></i>
+          </div>
+          <h3>Professional Network</h3>
+          <p>
+            Connect with fellow teacher trainees, experienced educators, and
+            technology specialists to share best practices.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Membership Tiers -->
+    <section class="container">
+      <h2 class="text-center">Membership Options</h2>
+      <p class="text-center">Choose the membership that fits your needs</p>
+
+      <div class="tiers-grid">
+        <div class="tier-card">
+          <div class="tier-header">
+            <h3>Trainee Teacher</h3>
+            <p>For current education students</p>
+          </div>
+          <div class="tier-features">
+            <ul>
+              <li>Weekly educational technology workshops</li>
+              <li>Access to digital teaching resources</li>
+              <li>Peer mentoring program</li>
+              <li>Teaching practicum support</li>
+            </ul>
+            <a href="#join-form" class="btn" style="width: 100%"
+              >Join Now - Free</a
+            >
+          </div>
+        </div>
+        <div class="tier-card">
+          <div class="tier-header" style="background: var(--teal)">
+            <h3>College Lecturer</h3>
+            <p>For teacher educators</p>
+          </div>
+          <div class="tier-features">
+            <ul>
+              <li>All trainee benefits</li>
+              <li>Curriculum integration support</li>
+              <li>Research collaboration opportunities</li>
+              <li>Faculty development sessions</li>
+            </ul>
+            <a
+              href="#join-form"
+              class="btn"
+              style="width: 100%; background: var(--navy-blue)"
+              >Join Now - Free</a
+            >
+          </div>
+        </div>
+        <div class="tier-card">
+          <div class="tier-header">
+            <h3>Practicing Teacher</h3>
+            <p>For alumni and local educators</p>
+          </div>
+          <div class="tier-features">
+            <ul>
+              <li>Continued professional development</li>
+              <li>Classroom implementation support</li>
+              <li>Mentorship opportunities</li>
+              <li>Annual education technology conference</li>
+            </ul>
+            <a href="#join-form" class="btn" style="width: 100%"
+              >Join Now - Free</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Join Form -->
+    <section id="join-form" style="background: var(--light-gray)">
+      <div class="container">
+        <div class="form-container">
+          <h2 class="text-center">Become a Member</h2>
+          <form>
+            <div
+              style="
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 1.5rem;
+                margin-bottom: 1.5rem;
+              "
+            >
+              <div class="form-group">
+                <label for="first-name">First Name</label>
+                <input
+                  type="text"
+                  id="first-name"
+                  class="form-control"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="last-name">Last Name</label>
+                <input
+                  type="text"
+                  id="last-name"
+                  class="form-control"
+                  required
+                />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label for="membership-type">Membership Type</label>
+              <select id="membership-type" class="form-control" required>
+                <option value="">Select your category</option>
+                <option value="trainee">Trainee Teacher</option>
+                <option value="lecturer">College Lecturer</option>
+                <option value="practicing">Practicing Teacher</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="specialization">Teaching Specialization</label>
+              <select id="specialization" class="form-control" required>
+                <option value="">Select your area</option>
+                <option value="primary">Primary Education</option>
+                <option value="secondary">Secondary Education</option>
+                <option value="stem">STEM Subjects</option>
+                <option value="humanities">Humanities</option>
+                <option value="languages">Languages</option>
+                <option value="special-needs">Special Needs Education</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="skills"
+                >What digital teaching skills would you like to develop?</label
+              >
+              <textarea id="skills" class="form-control" rows="4"></textarea>
+            </div>
+            <button type="submit" class="btn" style="width: 100%">
+              Submit Application
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="container">
+      <h2 class="text-center">What Our Members Say</h2>
+      <div class="benefits-grid">
+        <div class="testimonial-card">
+          <div class="testimonial-icon">
+            <i class="fas fa-quote-left"></i>
+          </div>
+          <p>
+            "The ICT club gave me the confidence to use technology in my
+            teaching practice. My lessons are now more interactive and
+            engaging!"
+          </p>
+          <h3>Grace M.</h3>
+          <p>Primary Teacher, Alumni</p>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-icon">
+            <i class="fas fa-quote-left"></i>
+          </div>
+          <p>
+            "The workshops on creating digital lesson plans helped me stand out
+            during my teaching practicum."
+          </p>
+          <h3>Susan W.</h3>
+          <p>Year 3 Education Student</p>
+        </div>
+      </div>
+    </section>
+    <script>
+      document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+      });
+    </script>
+  </body>
+</html>

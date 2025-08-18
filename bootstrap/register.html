@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register for Digital Storytelling Workshop | Boteco ICT Club</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Open+Sans:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --navy-blue: #001f3f;
+        --teal: #3b82f6;
+        --white: #ffffff;
+        --light-gray: #f9f9f9;
+        --dark-gray: #2d3748;
+        --gray: #4a5568;
+        --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        --shadow-hover: 0 8px 30px rgba(0, 0, 0, 0.12);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Open Sans", sans-serif;
+        line-height: 1.6;
+        color: var(--gray);
+        background-color: var(--white);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      h1,
+      h2,
+      h3 {
+        font-family: "Poppins", sans-serif;
+        font-weight: 600;
+        color: var(--navy-blue);
+        line-height: 1.3;
+      }
+
+      h1 {
+        font-size: clamp(2rem, 5vw, 2.8rem);
+        font-weight: 700;
+      }
+
+      h2 {
+        font-size: clamp(1.8rem, 4vw, 2.2rem);
+        margin-bottom: 1.5rem;
+      }
+
+      h3 {
+        font-size: clamp(1.3rem, 3vw, 1.5rem);
+        margin-bottom: 1rem;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 0 clamp(1rem, 3vw, 2rem);
+      }
+
+      section {
+        padding: clamp(3rem, 6vw, 5rem) 0;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--teal);
+        color: var(--white);
+        padding: 0.8rem clamp(1.5rem, 3vw, 2rem);
+        border-radius: 50px;
+        font-weight: 600;
+        transition: all 0.3s;
+        border: none;
+        cursor: pointer;
+        text-decoration: none;
+      }
+
+      .btn:hover {
+        background-color: var(--navy-blue);
+        transform: translateY(-2px);
+      }
+
+      .text-center {
+        text-align: center;
+      }
+
+      /* Workshop Hero */
+      .workshop-hero {
+        background: linear-gradient(rgba(0, 31, 63, 0.9), rgba(0, 31, 63, 0.9)),
+          url("https://images.unsplash.com/photo-1488190211105-8b0e65b80b4e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80");
+        background-size: cover;
+        background-position: center;
+        color: var(--white);
+        padding: clamp(6rem, 10vw, 8rem) 0 clamp(4rem, 6vw, 6rem);
+        text-align: center;
+      }
+
+      .workshop-hero h1 {
+        color: var(--white);
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Workshop Details */
+      .workshop-details {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        margin: 3rem 0;
+      }
+
+      @media (min-width: 768px) {
+        .workshop-details {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      .details-card {
+        background: var(--white);
+        border-radius: 12px;
+        padding: 2rem;
+        box-shadow: var(--shadow);
+      }
+
+      .detail-item {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .detail-icon {
+        color: var(--teal);
+        font-size: 1.5rem;
+        flex-shrink: 0;
+      }
+
+      /* Registration Form */
+      .registration-form {
+        background: var(--white);
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+        padding: 2rem;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+
+      .form-label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+      }
+
+      .form-control {
+        width: 100%;
+        padding: 0.8rem 1rem;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-family: inherit;
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+      }
+
+      .workshop-agenda {
+        margin: 2rem 0;
+      }
+
+      .agenda-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 1rem;
+        border-bottom: 1px solid #eee;
+      }
+
+      .agenda-item:last-child {
+        border-bottom: none;
+      }
+
+      .requirements {
+        background: var(--light-gray);
+        padding: 1.5rem;
+        border-radius: 8px;
+        margin: 2rem 0;
+      }
+
+      .requirements ul {
+        margin-left: 1.5rem;
+      }
+
+      @media (max-width: 768px) {
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Workshop Hero -->
+    <section class="workshop-hero">
+      <div class="container">
+        <h1>Digital Storytelling Workshop</h1>
+        <p>
+          Transform your lessons with multimedia narratives | 3-Day Intensive
+          Training
+        </p>
+      </div>
+    </section>
+
+    <!-- Workshop Content -->
+    <section class="container">
+      <div class="text-center">
+        <h2>Create Engaging Learning Experiences</h2>
+        <p>Master tools to craft interactive stories that captivate students</p>
+      </div>
+
+      <div class="workshop-details">
+        <div class="details-card">
+          <h3>What You'll Learn</h3>
+          <div class="detail-item">
+            <div class="detail-icon">
+              <i class="fas fa-video"></i>
+            </div>
+            <div>
+              <h4>Video Storytelling</h4>
+              <p>
+                Create mini-documentaries using smartphones and free editing
+                tools
+              </p>
+            </div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-icon">
+              <i class="fas fa-images"></i>
+            </div>
+            <div>
+              <h4>Interactive Slides</h4>
+              <p>Design animated presentations with Canva and Google Slides</p>
+            </div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-icon">
+              <i class="fas fa-podcast"></i>
+            </div>
+            <div>
+              <h4>Audio Narratives</h4>
+              <p>Produce educational podcasts with Audacity</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="details-card">
+          <h3>Key Details</h3>
+          <div class="detail-item">
+            <div class="detail-icon">
+              <i class="fas fa-calendar-alt"></i>
+            </div>
+            <div>
+              <h4>Dates</h4>
+              <p>Every Wednesday</p>
+            </div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-icon">
+              <i class="fas fa-clock"></i>
+            </div>
+            <div>
+              <h4>Time</h4>
+              <p>4 : 30pm</p>
+            </div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-icon">
+              <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <div>
+              <h4>Location</h4>
+              <p>
+                Education Building, E1<br />
+                Teachers College Main Campus
+              </p>
+            </div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-icon">
+              <i class="fas fa-tag"></i>
+            </div>
+            <div>
+              <h4>Fee</h4>
+              <p><strong>Free</strong> for all teacher trainees</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Workshop Agenda -->
+      <div class="workshop-agenda">
+        <h3 class="text-center">Workshop Agenda</h3>
+        <div class="details-card">
+          <div class="agenda-item">
+            <strong>Day 1: Foundations</strong>
+            <span>9:00 AM - 3:00 PM</span>
+          </div>
+          <div class="agenda-item">
+            <span>Storyboarding for education</span>
+            <span>10:00 AM</span>
+          </div>
+          <div class="agenda-item">
+            <span>Mobile video production</span>
+            <span>11:30 AM</span>
+          </div>
+          <div class="agenda-item">
+            <span>Basic editing with CapCut</span>
+            <span>1:30 PM</span>
+          </div>
+
+          <div class="agenda-item">
+            <strong>Day 2: Engagement</strong>
+            <span>9:00 AM - 3:00 PM</span>
+          </div>
+          <div class="agenda-item">
+            <span>Interactive slide design</span>
+            <span>9:30 AM</span>
+          </div>
+          <div class="agenda-item">
+            <span>Audio storytelling</span>
+            <span>11:00 AM</span>
+          </div>
+          <div class="agenda-item">
+            <span>Copyright for educators</span>
+            <span>2:00 PM</span>
+          </div>
+
+          <div class="agenda-item">
+            <strong>Day 3: Implementation</strong>
+            <span>9:00 AM - 3:00 PM</span>
+          </div>
+          <div class="agenda-item">
+            <span>Curriculum integration</span>
+            <span>10:00 AM</span>
+          </div>
+          <div class="agenda-item">
+            <span>Student project templates</span>
+            <span>11:30 AM</span>
+          </div>
+          <div class="agenda-item">
+            <span>Showcase & certification</span>
+            <span>2:00 PM</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Requirements -->
+      <div class="requirements">
+        <h3>Requirements</h3>
+        <ul>
+          <li>Laptop or tablet (some provided if needed)</li>
+          <li>Smartphone with camera</li>
+          <li>Google account (for collaborative tools)</li>
+          <li>Headphones for audio editing</li>
+          <li>Bring a lesson plan to digitize</li>
+        </ul>
+      </div>
+
+      <!-- Registration Form -->
+      <div class="registration-form">
+        <h2 class="text-center">Register Now</h2>
+        <p class="text-center">
+          Unlimited participants - Priority for teacher trainees
+        </p>
+
+        <form>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">First Name *</label>
+              <input type="text" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Last Name *</label>
+              <input type="text" class="form-control" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Email *</label>
+            <input type="email" class="form-control" required />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Phone Number *</label>
+              <input type="tel" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Department/Year *</label>
+              <select class="form-control" required>
+                <option value="">Select your program</option>
+                <option>Primary Education</option>
+                <option>Secondary Education - Sciences</option>
+                <option>Secondary Education - Humanities</option>
+                <option>Special Needs Education</option>
+                <option>Faculty Member</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">ICT Club Member? *</label>
+            <select class="form-control" required>
+              <option value="">Select option</option>
+              <option>Yes, current member</option>
+              <option>No, but I want to join</option>
+              <option>No, non-member</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Which days will you attend? *</label>
+            <select class="form-control" required>
+              <option value="">Select option</option>
+              <option>All 3 days (Recommended)</option>
+              <option>Day 1 only</option>
+              <option>Day 2 only</option>
+              <option>Day 3 only</option>
+              <option>Days 1 & 2</option>
+              <option>Days 2 & 3</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Do you need equipment provided? *</label>
+            <select class="form-control" required>
+              <option value="">Select option</option>
+              <option>No, I have my own laptop/tablet</option>
+              <option>Yes, I need a laptop</option>
+              <option>Yes, I need a tablet</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label"
+              >What subject/grade do you teach? (Optional)</label
+            >
+            <input
+              type="text"
+              class="form-control"
+              placeholder="e.g., Primary Science, Form 2 English"
+            />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label"
+              >How did you hear about this workshop?</label
+            >
+            <select class="form-control">
+              <option value="">Select option</option>
+              <option>ICT Club Announcement</option>
+              <option>Department Notice</option>
+              <option>Friend/Colleague</option>
+              <option>Social Media</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <div style="display: flex; align-items: start; gap: 1rem">
+              <input
+                type="checkbox"
+                id="terms"
+                required
+                style="margin-top: 0.3rem"
+              />
+              <label for="terms"
+                >I agree to the <a href="#">workshop terms</a> and commit to
+                attending selected sessions *</label
+              >
+            </div>
+          </div>
+
+          <button type="submit" class="btn" style="width: 100%">
+            Submit Registration
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <script>
+      // Simple form validation
+      document.addEventListener("DOMContentLoaded", function () {
+        const form = document.querySelector("form");
+
+        form.addEventListener("submit", function (e) {
+          const requiredFields = form.querySelectorAll("[required]");
+          let isValid = true;
+
+          requiredFields.forEach((field) => {
+            if (!field.value) {
+              field.style.borderColor = "#f44336";
+              isValid = false;
+            } else {
+              field.style.borderColor = "#ddd";
+            }
+          });
+
+          if (!isValid) {
+            e.preventDefault();
+            alert("Please fill all required fields");
+          }
+        });
+      });
+
+      document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+      });
+    </script>
+  </body>
+</html>
